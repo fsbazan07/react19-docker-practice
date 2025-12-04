@@ -1,0 +1,22 @@
+services:
+  web:
+    container_name: react-hooks-lab-prod
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"         # http://localhost:8080 -> Nginx
+    restart: unless-stopped
+
+  web-dev:
+    container_name: react-hooks-lab-dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"       # http://localhost:5173 -> Vite dev server
+    volumes:
+      - .:/app            # monta tu código local dentro del container
+      - /app/node_modules # evita pisar node_modules del container
+    environment:
+      - CHOKIDAR_USEPOLLING=true   # ayuda a que Vite vea cambios en Windows
